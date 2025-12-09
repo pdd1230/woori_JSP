@@ -1,0 +1,33 @@
+plugins {      // 소스, 압축방식
+    id 'java'
+    id 'war'
+}
+
+group 'com.example'       //프로젝트 생성시 자바 패기지 구성 --> 사용자
+version '1.0-SNAPSHOT'    //프로젝트 버전  --> 사용자
+
+repositories {
+    mavenCentral()    // 오픈소스가 저장되어 있음 --> 인터넷 --> 프로젝트를 빌드 할때 라이브러리 참조
+}
+
+ext {
+    junitVersion = '5.10.2'   //test 할때 사용하는 프레임워크
+}
+
+sourceCompatibility = '17'    //jdk 버전
+targetCompatibility = '17'
+
+tasks.withType(JavaCompile) {    // 소스코드의 유니코드 --> utf-8 --> 한글 사용
+    options.encoding = 'UTF-8'
+}
+
+dependencies {     // 프로젝트에서 사용하는 라이브러리 가져오는 조건(?)
+    compileOnly('jakarta.servlet:jakarta.servlet-api:5.0.0')
+
+    testImplementation("org.junit.jupiter:junit-jupiter-api:${junitVersion}")
+    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:${junitVersion}")
+}
+
+test {
+    useJUnitPlatform()
+}
